@@ -1,0 +1,70 @@
+[
+  {
+    "id": "head",
+    "kind": "dicom",
+    "folder": "head-phantom",
+    "count": 24,
+    "files": [
+      "slice-001.dcm",
+      "slice-002.dcm",
+      "slice-003.dcm",
+      "slice-004.dcm",
+      "slice-005.dcm",
+      "slice-006.dcm",
+      "slice-007.dcm",
+      "slice-008.dcm",
+      "slice-009.dcm",
+      "slice-010.dcm",
+      "slice-011.dcm",
+      "slice-012.dcm",
+      "slice-013.dcm",
+      "slice-014.dcm",
+      "slice-015.dcm",
+      "slice-016.dcm",
+      "slice-017.dcm",
+      "slice-018.dcm",
+      "slice-019.dcm",
+      "slice-020.dcm",
+      "slice-021.dcm",
+      "slice-022.dcm",
+      "slice-023.dcm",
+      "slice-024.dcm"
+    ]
+  },
+  {
+    "id": "chest",
+    "kind": "dicom",
+    "folder": "chest-phantom",
+    "count": 20,
+    "files": [
+      "slice-001.dcm",
+      "slice-002.dcm",
+      "slice-003.dcm",
+      "slice-004.dcm",
+      "slice-005.dcm",
+      "slice-006.dcm",
+      "slice-007.dcm",
+      "slice-008.dcm",
+      "slice-009.dcm",
+      "slice-010.dcm",
+      "slice-011.dcm",
+      "slice-012.dcm",
+      "slice-013.dcm",
+      "slice-014.dcm",
+      "slice-015.dcm",
+      "slice-016.dcm",
+      "slice-017.dcm",
+      "slice-018.dcm",
+      "slice-019.dcm",
+      "slice-020.dcm"
+    ]
+  },
+  {
+    "id": "card",
+    "kind": "image",
+    "files": [
+      "contrast-card.png"
+    ],
+    "count": 1
+  }
+]

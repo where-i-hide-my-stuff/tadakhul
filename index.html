@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d0f12">
+  <title>نافذة · عارض صور طبية تعليمي</title>
+  <meta name="description" content="عارض مجاني للصور الطبية (DICOM وPNG وJPEG) للتعلّم. كل المعالجة داخل المتصفح ولا يُرفع أي ملف.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6"/><path d="m9.5 13.5 2.5-2.5 2.5 2.5"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M4 9.5 11 6l7 3.5-7 3.5z"/><path d="m4 13.5 7 3.5 7-3.5"/><path d="M20.5 4v6"/><path d="m19 5.5 1.5-1.5L22 5.5"/><path d="M20.5 20v-6"/><path d="m19 18.5 1.5 1.5 1.5-1.5"/></symbol>
+      <symbol id="i-wl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" class="fill"/></symbol>
+      <symbol id="i-pan" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="m9.5 5.5 2.5-2.5 2.5 2.5M9.5 18.5 12 21l2.5-2.5M5.5 9.5 3 12l2.5 2.5M18.5 9.5 21 12l-2.5 2.5"/></symbol>
+      <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M10.5 8v5M8 10.5h5"/></symbol>
+      <symbol id="i-measure" viewBox="0 0 24 24"><path d="M5 19 19 5"/><path d="M3.5 17.5 6.5 20.5M17.5 3.5l3 3"/><path d="m9 13 1.5 1.5M12 10l1.5 1.5"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M4 20 11 13"/><path d="M4 20v-4.5M4 20h4.5"/><path d="M13 4h8M13 8h8M13 12h5"/></symbol>
+      <symbol id="i-invert" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M20 4 4 20h13.5a2.5 2.5 0 0 0 2.5-2.5z" class="fill"/></symbol>
+      <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5A.5.5 0 0 1 9.5 4h5a.5.5 0 0 1 .5.5V7"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <a class="wordmark" href="#/" data-route-link>
+      <span class="wordmark-name" data-brand="name">نافذة</span>
+      <span class="wordmark-alt" data-brand="alt" lang="en" dir="ltr">Nafitha</span>
+    </a>
+    <span class="demo-badge" data-demo-badge data-i18n="demoBadge" data-i18n-attr="title:demoBadgeTitle">نسخة تجريبية</span>
+    <nav class="site-nav" data-i18n-attr="aria-label:navLabel">
+      <a href="#/" data-route-link data-route="viewer" data-i18n="navViewer">العارض</a>
+      <a href="#/guide" data-route-link data-route="guide" data-i18n="navGuide">طريقة الاستخدام</a>
+      <a href="#/about" data-route-link data-route="about" data-i18n="navAbout">عن الموقع والخصوصية</a>
+      <a href="#/feedback" data-route-link data-route="feedback" data-i18n="navFeedback">ملاحظاتك</a>
+    </nav>
+    <button class="lang-switch" type="button" data-lang-switch lang="en">English</button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ───────────── Viewer ───────────── -->
+    <section class="view view-viewer" data-view="viewer" aria-labelledby="viewer-title">
+      <h1 id="viewer-title" class="visually-hidden" data-i18n="viewerTitle" tabindex="-1">عارض الصور</h1>
+
+      <div class="toolbar" role="toolbar" data-i18n-attr="aria-label:toolbarLabel">
+        <div class="tb-group">
+          <button class="tb-btn tb-primary" type="button" data-action="open-files">
+            <svg class="icon"><use href="#i-open"/></svg><span data-i18n="openFiles">فتح ملفات</span>
+          </button>
+          <button class="tb-btn" type="button" data-action="open-folder" data-folder-only data-i18n-attr="aria-label:openFolder;title:openFolder">
+            <svg class="icon"><use href="#i-folder"/></svg><span class="tb-label" data-i18n="openFolderShort">مجلد</span>
+          </button>
+        </div>
+        <div class="tb-group tb-tools" data-tools>
+          <button class="tb-btn tb-tool" type="button" data-tool="scroll" aria-pressed="false" data-i18n-attr="title:toolScrollTip"><svg class="icon"><use href="#i-scroll"/></svg><span class="tb-label" data-i18n="toolScroll">تصفّح</span></button>
+          <button class="tb-btn tb-tool" type="button" data-tool="wl" aria-pressed="true" data-i18n-attr="title:toolWlTip"><svg class="icon"><use href="#i-wl"/></svg><span class="tb-label" data-i18n="toolWl">سطوع وتباين</span></button>
+          <button class="tb-btn tb-tool" type="button" data-tool="pan" aria-pressed="false" data-i18n-attr="title:toolPanTip"><svg class="icon"><use href="#i-pan"/></svg><span class="tb-label" data-i18n="toolPan">تحريك</span></button>
+          <button class="tb-btn tb-tool" type="button" data-tool="zoom" aria-pressed="false" data-i18n-attr="title:toolZoomTip"><svg class="icon"><use href="#i-zoom"/></svg><span class="tb-label" data-i18n="toolZoom">تكبير</span></button>
+          <button class="tb-btn tb-tool" type="button" data-tool="length" aria-pressed="false" data-i18n-attr="title:toolLengthTip"><svg class="icon"><use href="#i-measure"/></svg><span class="tb-label" data-i18n="toolLength">قياس</span></button>
+          <button class="tb-btn tb-tool" type="button" data-tool="note" aria-pressed="false" data-i18n-attr="title:toolNoteTip"><svg class="icon"><use href="#i-note"/></svg><span class="tb-label" data-i18n="toolNote">ملاحظة</span></button>
+        </div>
+        <div class="tb-group">
+          <label class="visually-hidden" for="preset" data-i18n="presetLabel">إعدادات جاهزة للسطوع والتباين</label>
+          <select id="preset" class="tb-select" data-preset disabled></select>
+          <button class="tb-btn tb-icon" type="button" data-action="invert" aria-pressed="false" data-i18n-attr="aria-label:invertTip;title:invertTip" disabled><svg class="icon"><use href="#i-invert"/></svg></button>
+          <button class="tb-btn tb-icon" type="button" data-action="reset" data-i18n-attr="aria-label:resetTip;title:resetTip" disabled><svg class="icon"><use href="#i-fit"/></svg></button>
+          <button class="tb-btn tb-icon" type="button" data-action="undo" data-i18n-attr="aria-label:undoTip;title:undoTip" disabled><svg class="icon"><use href="#i-undo"/></svg></button>
+          <button class="tb-btn tb-icon" type="button" data-action="save" data-i18n-attr="aria-label:saveTip;title:saveTip" disabled><svg class="icon"><use href="#i-save"/></svg></button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="stage">
+          <!-- The image area is always left-to-right and is never mirrored, in either language:
+               left/right in a medical image is the patient's anatomy, not reading direction. -->
+          <div class="canvas-wrap" dir="ltr" data-canvas-wrap tabindex="0" data-i18n-attr="aria-label:canvasLabel" role="group">
+            <canvas data-canvas aria-hidden="true"></canvas>
+
+            <div class="ov ov-tl" data-ov="tl" dir="auto"></div>
+            <div class="ov ov-tr" data-ov="tr" dir="auto"></div>
+            <div class="ov ov-bl" data-ov="bl" dir="auto"></div>
+            <div class="ov ov-br" data-ov="br" dir="auto"></div>
+            <div class="ov ov-tc" data-ov="tc" dir="auto" hidden></div>
+            <span class="orient orient-top" data-orient="top"></span>
+            <span class="orient orient-bottom" data-orient="bottom"></span>
+            <span class="orient orient-left" data-orient="left"></span>
+            <span class="orient orient-right" data-orient="right"></span>
+
+            <div class="note-editor" data-note-editor hidden>
+              <label class="visually-hidden" for="note-input" data-i18n="noteInputLabel">نص الملاحظة</label>
+              <input id="note-input" type="text" maxlength="80" data-note-input autocomplete="off" dir="auto">
+              <span class="note-hint" data-i18n="noteHint">Enter للحفظ · Esc للإلغاء</span>
+            </div>
+
+            <!-- Empty state / start screen -->
+            <div class="start" data-start dir="auto">
+              <div class="start-inner">
+                <p class="start-name" data-brand="name">نافذة</p>
+                <p class="start-tagline" data-brand="tagline"></p>
+                <div class="start-actions">
+                  <button class="btn btn-primary" type="button" data-action="open-files">
+                    <svg class="icon"><use href="#i-open"/></svg><span data-i18n="openFilesLong">افتح صورة من جهازك</span>
+                  </button>
+                  <button class="btn" type="button" data-action="open-folder" data-folder-only>
+                    <svg class="icon"><use href="#i-folder"/></svg><span data-i18n="openFolder">افتح مجلدًا كاملًا</span>
+                  </button>
+                </div>
+                <p class="start-formats" data-i18n="startFormats">DICOM ‏(.dcm) أو PNG أو JPEG · يمكنك أيضًا سحب الملفات وإفلاتها هنا</p>
+                <p class="start-private"><svg class="icon"><use href="#i-lock"/></svg><span data-i18n="startPrivate">تُفتح الملفات داخل المتصفح فقط، ولا تُرفع إلى أي خادم.</span></p>
+
+                <h2 class="start-samples-title" data-i18n="samplesTitle">أو جرّب صورة من مجموعة الأمثلة</h2>
+                <ul class="samples" data-samples></ul>
+                <p class="start-disclaimer" data-i18n="disclaimerShort">للتعلّم فقط. لا يصلح للتشخيص أو لاتخاذ قرارات علاجية.</p>
+              </div>
+            </div>
+
+            <div class="drop-hint" data-drop-hint hidden><span data-i18n="dropHere">أفلت الملفات لفتحها</span></div>
+            <div class="loading" data-loading hidden role="status"><span class="spinner" aria-hidden="true"></span><span data-loading-text></span></div>
+          </div>
+
+          <div class="slicebar" data-slicebar hidden>
+            <button class="icon-btn" type="button" data-action="prev-slice" data-i18n-attr="aria-label:prevSlice;title:prevSlice"><svg class="icon flip-rtl"><use href="#i-prev"/></svg></button>
+            <label class="visually-hidden" for="slice-range" data-i18n="sliceLabel">الشريحة</label>
+            <input id="slice-range" type="range" min="1" max="1" value="1" step="1" data-slice-range>
+            <button class="icon-btn" type="button" data-action="next-slice" data-i18n-attr="aria-label:nextSlice;title:nextSlice"><svg class="icon flip-rtl"><use href="#i-next"/></svg></button>
+            <output class="slice-count" data-slice-count for="slice-range"></output>
+          </div>
+          <div class="visually-hidden" aria-live="polite" data-live></div>
+        </div>
+
+        <aside class="panel" data-i18n-attr="aria-label:panelLabel">
+          <div class="msg" data-messages hidden role="alert"></div>
+
+          <section class="panel-sec" data-series-sec hidden>
+            <h2 class="panel-h" data-i18n="seriesTitle">المجموعات في الملفات المفتوحة</h2>
+            <ul class="series-list" data-series-list></ul>
+          </section>
+
+          <section class="panel-sec">
+            <h2 class="panel-h" data-i18n="infoTitle">عن هذه الصورة</h2>
+            <dl class="info" data-info><div class="info-empty" data-i18n="infoEmpty">افتح صورة لترى تفاصيلها هنا.</div></dl>
+            <p class="panel-note" data-i18n="infoPrivacy">لا نعرض اسم المريض أو أي بيانات تعريفية حتى لو كانت موجودة في الملف.</p>
+          </section>
+
+          <section class="panel-sec">
+            <div class="panel-h-row">
+              <h2 class="panel-h" data-i18n="annTitle">القياسات والملاحظات</h2>
+              <button class="link-btn" type="button" data-action="clear-all" data-i18n="clearAll" hidden>حذف الكل</button>
+            </div>
+            <ul class="ann-list" data-ann-list></ul>
+            <p class="ann-empty" data-ann-empty data-i18n="annEmpty">لا توجد قياسات بعد. اختر «قياس» ثم اسحب على الصورة بين نقطتين.</p>
+            <p class="panel-note" data-i18n="annVolatile">تبقى القياسات والملاحظات في هذه الصفحة فقط، وتُحذف عند إغلاقها. احفظ صورة إن أردت الاحتفاظ بها.</p>
+          </section>
+
+          <section class="panel-sec">
+            <h2 class="panel-h" data-i18n="orientTitle">علامات الاتجاه</h2>
+            <p class="panel-text" data-i18n="orientText">الحروف على أطراف الصورة تدل على جهة جسم المريض: R يمين، L يسار، A أمام، P خلف، S أعلى (نحو الرأس)، I أسفل (نحو القدمين). الصورة لا تُعكس أبدًا، حتى في الواجهة العربية.</p>
+          </section>
+
+          <section class="panel-sec panel-keys">
+            <h2 class="panel-h" data-i18n="keysTitle">اختصارات لوحة المفاتيح</h2>
+            <dl class="keys">
+              <div><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-i18n="keySlices">الشريحة السابقة / التالية</dd></div>
+              <div><dt><kbd>S</kbd> <kbd>W</kbd> <kbd>P</kbd> <kbd>Z</kbd> <kbd>M</kbd> <kbd>A</kbd></dt><dd data-i18n="keyTools">تصفّح، سطوع وتباين، تحريك، تكبير، قياس، ملاحظة</dd></div>
+              <div><dt><kbd>+</kbd> <kbd>−</kbd></dt><dd data-i18n="keyZoom">تكبير / تصغير</dd></div>
+              <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd data-i18n="keyPresets">الإعدادات الجاهزة للسطوع والتباين</dd></div>
+              <div><dt><kbd>I</kbd> <kbd>R</kbd></dt><dd data-i18n="keyInvertReset">عكس الألوان · إعادة العرض</dd></div>
+              <div><dt><kbd>Ctrl</kbd>+<kbd>Z</kbd></dt><dd data-i18n="keyUndo">تراجع عن آخر قياس أو ملاحظة</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+      <input type="file" multiple hidden data-file-input accept=".dcm,.dicom,.dic,.ima,.png,.jpg,.jpeg,application/dicom,image/png,image/jpeg,*/*">
+      <input type="file" multiple hidden data-folder-input webkitdirectory>
+    </section>
+
+    <!-- ───────────── Guide ───────────── -->
+    <section class="view view-read" data-view="guide" hidden aria-labelledby="guide-title">
+      <article class="prose">
+        <h1 id="guide-title" tabindex="-1" data-i18n="guideTitle">طريقة الاستخدام</h1>
+
+        <div data-lang="ar">
+          <p class="lead">نافذة عارض بسيط لتتعلّم قراءة الصور الطبية: افتح صورة، تنقّل بين شرائحها، غيّر السطوع والتباين، وقِس المسافات.</p>
+
+          <h2>فتح صورة</h2>
+          <ul>
+            <li><strong>من جهازك:</strong> اضغط «فتح ملفات» واختر ملفًا أو عدة ملفات. ملفات DICOM كثيرًا ما تأتي بلا امتداد، وهذا طبيعي.</li>
+            <li><strong>مجلد كامل:</strong> إذا كانت لديك دراسة كاملة في مجلد، اختر «افتح مجلدًا كاملًا». نرتّب الشرائح تلقائيًا حسب موقعها في الجسم.</li>
+            <li><strong>السحب والإفلات:</strong> اسحب الملفات إلى منطقة الصورة.</li>
+            <li><strong>الأمثلة:</strong> مجموعة الأمثلة صور اصطناعية (Phantom) رُسمت بالحاسوب من أشكال بسيطة، وليست لمرضى حقيقيين.</li>
+          </ul>
+
+          <h2>التحكّم في الصورة</h2>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>ماذا تريد؟</th><th>بالفأرة</th><th>باللمس</th><th>بلوحة المفاتيح</th></tr></thead>
+            <tbody>
+              <tr><td>التنقّل بين الشرائح (Scroll)</td><td>عجلة الفأرة</td><td>أداة «تصفّح» ثم اسحب لأعلى أو لأسفل</td><td><kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Home</kbd> <kbd>End</kbd></td></tr>
+              <tr><td>السطوع والتباين (Window/Level)</td><td>زر الفأرة الأيمن أو أداة «سطوع وتباين» ثم اسحب</td><td>أداة «سطوع وتباين» ثم اسحب</td><td><kbd>1</kbd>–<kbd>5</kbd> للإعدادات الجاهزة</td></tr>
+              <tr><td>التكبير (Zoom)</td><td><kbd>Ctrl</kbd> + العجلة</td><td>قرّب إصبعين أو باعِد بينهما</td><td><kbd>+</kbd> <kbd>−</kbd></td></tr>
+              <tr><td>التحريك (Pan)</td><td>زر العجلة الأوسط أو أداة «تحريك»</td><td>اسحب بإصبعين</td><td>—</td></tr>
+              <tr><td>إعادة العرض</td><td>زر «ملاءمة»</td><td>زر «ملاءمة»</td><td><kbd>R</kbd></td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h2>السطوع والتباين (Window/Level)</h2>
+          <p>الشاشة تعرض نحو 256 درجة رمادية فقط، بينما صورة الأشعة المقطعية (CT) تحمل آلاف القيم. لذلك نختار «نافذة» من القيم لنعرضها:</p>
+          <ul>
+            <li><strong>المستوى (Level):</strong> القيمة التي تظهر رمادية متوسطة، أي مركز النافذة.</li>
+            <li><strong>العرض (Width):</strong> مدى القيم المعروضة. نافذة ضيقة = تباين أعلى وفروق أدق بين الأنسجة المتقاربة.</li>
+          </ul>
+          <p>في الأشعة المقطعية تُقاس القيم بوحدات هاونسفيلد (HU): الهواء نحو ‎-1000، الماء 0، الأنسجة الرخوة بين 20 و80 تقريبًا، والعظم من عدة مئات إلى أكثر من 1000. لذلك نافذة «الرئة» (‎-600 / 1500) تختلف كثيرًا عن نافذة «الدماغ» (40 / 80).</p>
+          <p>بالسحب: الحركة أفقيًا تغيّر العرض، وعموديًا تغيّر المستوى.</p>
+
+          <h2>القياس</h2>
+          <p>اختر أداة «قياس» واسحب بين نقطتين. إذا كان الملف يحدد حجم البكسل (Pixel Spacing) تظهر المسافة بالمليمتر. صور PNG وJPEG لا تحمل هذه المعلومة، فتظهر المسافة بالبكسل فقط.</p>
+          <p>في صور الأشعة السينية العادية قد يكون حجم البكسل محسوبًا عند الكاشف (Detector) لا عند جسم المريض، فنضع علامة ≈ لأن القياس تقريبي.</p>
+
+          <h2>الملاحظات</h2>
+          <p>اختر «ملاحظة»، ثم اضغط على النقطة التي تريد الإشارة إليها (يمكنك السحب لتحديد مكان النص)، واكتب ملاحظتك واضغط Enter. الملاحظات مرتبطة بالشريحة التي كتبتها عليها.</p>
+
+          <h2>علامات الاتجاه</h2>
+          <p>في الصور المقطعية تُعرض الصورة عادةً كأنك تنظر إلى المريض من جهة قدميه: يمين المريض يظهر على يسار الشاشة. لهذا نكتب الحروف على الأطراف: R يمين المريض، L يساره، A الأمام، P الخلف، S نحو الرأس، I نحو القدمين.</p>
+          <p>واجهة الموقع تنعكس في العربية، لكن منطقة الصورة لا تنعكس أبدًا، لأن عكسها يقلب يمين المريض ويساره.</p>
+          <p>جرّب ذلك: في مثال «رأس اصطناعي» توجد خرزة صغيرة لامعة على يسار المريض، فيجب أن تظهر على يمين الشاشة بجوار الحرف L.</p>
+
+          <h2>المصطلحات</h2>
+          <dl class="glossary">
+            <dt>DICOM</dt><dd>الصيغة المعيارية لملفات الصور الطبية. تحمل الصورة ومعلومات عنها مثل حجم البكسل واتجاه المقطع.</dd>
+            <dt>شريحة (Slice)</dt><dd>مقطع واحد من الجسم. الدراسة المقطعية مجموعة شرائح متتالية.</dd>
+            <dt>سلسلة (Series)</dt><dd>مجموعة شرائح أُخذت بالإعدادات نفسها في الفحص نفسه.</dd>
+            <dt>حجم البكسل (Pixel Spacing)</dt><dd>المسافة الحقيقية التي يمثلها البكسل الواحد، بالمليمتر.</dd>
+            <dt>سُمك الشريحة (Slice thickness)</dt><dd>سُمك المقطع الذي تمثّله الشريحة، بالمليمتر.</dd>
+            <dt>وحدة هاونسفيلد (HU)</dt><dd>مقياس كثافة الأنسجة في الأشعة المقطعية.</dd>
+          </dl>
+        </div>
+
+        <div data-lang="en">
+          <p class="lead">Nafitha is a simple viewer for learning to read medical images: open an image, move through its slices, adjust brightness and contrast, and measure distances.</p>
+
+          <h2>Opening an image</h2>
+          <ul>
+            <li><strong>From your device:</strong> press “Open files” and pick one or more files. DICOM files often have no file extension; that is normal.</li>
+            <li><strong>A whole folder:</strong> if you have a full study in a folder, choose “Open a whole folder”. Slices are sorted by their position in the body.</li>
+            <li><strong>Drag and drop:</strong> drop files onto the image area.</li>
+            <li><strong>Samples:</strong> the sample set is synthetic (a phantom) drawn by computer from simple shapes. It is not from real patients.</li>
+          </ul>
+
+          <h2>Controls</h2>
+          <div class="table-wrap">
+          <table>
+            <thead><tr><th>To do this</th><th>Mouse</th><th>Touch</th><th>Keyboard</th></tr></thead>
+            <tbody>
+              <tr><td>Move through slices (Scroll)</td><td>Mouse wheel</td><td>“Scroll” tool, then drag up or down</td><td><kbd>↑</kbd> <kbd>↓</kbd> · <kbd>Home</kbd> <kbd>End</kbd></td></tr>
+              <tr><td>Brightness &amp; contrast (Window/Level)</td><td>Right-drag, or the “Brightness &amp; contrast” tool</td><td>“Brightness &amp; contrast” tool, then drag</td><td><kbd>1</kbd>–<kbd>5</kbd> for presets</td></tr>
+              <tr><td>Zoom</td><td><kbd>Ctrl</kbd> + wheel</td><td>Pinch with two fingers</td><td><kbd>+</kbd> <kbd>−</kbd></td></tr>
+              <tr><td>Move the image (Pan)</td><td>Middle-drag, or the “Pan” tool</td><td>Drag with two fingers</td><td>—</td></tr>
+              <tr><td>Reset the view</td><td>“Fit” button</td><td>“Fit” button</td><td><kbd>R</kbd></td></tr>
+            </tbody>
+          </table>
+          </div>
+
+          <h2>Brightness and contrast (Window/Level)</h2>
+          <p>A screen shows about 256 shades of grey, but a CT image holds thousands of values. So we pick a “window” of values to display:</p>
+          <ul>
+            <li><strong>Level:</strong> the value shown as middle grey, the centre of the window.</li>
+            <li><strong>Width:</strong> how many values the window covers. A narrow window gives more contrast between similar tissues.</li>
+          </ul>
+          <p>CT values are in Hounsfield units (HU): air is about −1000, water 0, soft tissue roughly 20 to 80, and bone from a few hundred to over 1000. That is why the lung window (−600 / 1500) is so different from the brain window (40 / 80).</p>
+          <p>When dragging, horizontal movement changes the width and vertical movement changes the level.</p>
+
+          <h2>Measuring</h2>
+          <p>Pick “Measure” and drag between two points. If the file records its pixel size (Pixel Spacing) the distance is shown in millimetres. PNG and JPEG files do not carry this, so distances are shown in pixels.</p>
+          <p>On plain X-rays the pixel size may be given at the detector rather than at the patient, so we add ≈ to show the measurement is approximate.</p>
+
+          <h2>Notes</h2>
+          <p>Pick “Note”, press on the spot you want to point at (drag to place the text elsewhere), type your note and press Enter. Notes belong to the slice they were written on.</p>
+
+          <h2>Orientation markers</h2>
+          <p>Cross-sectional images are usually shown as if you are looking up from the patient’s feet: the patient’s right appears on the left of the screen. The letters at the edges say which way is which: R patient right, L left, A anterior (front), P posterior (back), S superior (head), I inferior (feet).</p>
+          <p>The page layout mirrors in Arabic, but the image area never does, because mirroring it would swap the patient’s left and right.</p>
+          <p>Try it: the “Synthetic head” sample has a small bright bead on the patient’s left. It should appear on the right of the screen, next to the letter L.</p>
+
+          <h2>Glossary</h2>
+          <dl class="glossary">
+            <dt>DICOM</dt><dd>The standard file format for medical images. It holds the picture plus information about it, such as pixel size and slice direction.</dd>
+            <dt>Slice</dt><dd>One cross-section of the body. A CT or MR study is a stack of slices.</dd>
+            <dt>Series</dt><dd>A set of slices taken with the same settings in the same scan.</dd>
+            <dt>Pixel spacing</dt><dd>The real distance one pixel represents, in millimetres.</dd>
+            <dt>Slice thickness</dt><dd>How thick the section a slice represents is, in millimetres.</dd>
+            <dt>Hounsfield unit (HU)</dt><dd>The scale for tissue density on CT.</dd>
+          </dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- ───────────── About & privacy ───────────── -->
+    <section class="view view-read" data-view="about" hidden aria-labelledby="about-title">
+      <article class="prose">
+        <h1 id="about-title" tabindex="-1" data-i18n="aboutTitle">عن الموقع والخصوصية</h1>
+        <div data-lang="ar">
+          <p class="lead"><span data-brand="name">نافذة</span> عارض مجاني للصور الطبية، صُنع لطلاب الأشعة والطب أولًا، ثم للفنيين والمدرّسين وكل من يحب أن يفهم الصور الطبية. لا يبيع شيئًا ولا يعرض إعلانات.</p>
+
+          <h2>للتعلّم فقط</h2>
+          <p>هذا الموقع أداة تعليمية. لا يصلح للتشخيص ولا لاتخاذ قرارات علاجية، ولم يُعتمد كجهاز طبي. القياسات والعرض قد يختلفان عن أنظمة المستشفيات المعتمدة.</p>
+
+          <h2>أين تذهب ملفاتك؟</h2>
+          <p>لا تذهب إلى أي مكان. عندما تفتح ملفًا، يقرؤه المتصفح من جهازك ويعالجه في ذاكرته، ولا يُرسَل أي جزء منه عبر الإنترنت. عند إغلاق الصفحة تُحذف الصورة والقياسات من الذاكرة.</p>
+          <ul>
+            <li>لا حسابات، ولا ملفات تعريف ارتباط (Cookies)، ولا أدوات إحصاء أو تتبّع.</li>
+            <li>الخطوط محفوظة داخل الموقع نفسه، فلا تُحمَّل من خدمات خارجية.</li>
+            <li>الشيء الوحيد الذي نحفظه في متصفحك هو اللغة التي اخترتها.</li>
+            <li>الصفحة تمنع نفسها تقنيًا من الاتصال بأي خادم آخر (سياسة أمان المحتوى CSP).</li>
+          </ul>
+          <p>تنبيه صادق: الموقع نفسه يُحمَّل من الاستضافة مثل أي موقع، فالاستضافة ترى أنك زرت الصفحة. لكن صورك لا تمر بها.</p>
+          <p>ملفات DICOM الحقيقية قد تحتوي على اسم المريض وبياناته. نحن لا نعرضها، لكن انتبه عند مشاركة الملفات نفسها مع الآخرين.</p>
+
+          <h2>الصيغ المدعومة</h2>
+          <ul>
+            <li>DICOM غير مضغوط (Implicit/Explicit VR، Little/Big Endian)، وDeflate، وRLE، وJPEG الأساسي 8-بت.</li>
+            <li>صور أحادية اللون (رمادية) وملوّنة، وملفات متعددة الإطارات (Multi-frame).</li>
+            <li>PNG وJPEG عادية.</li>
+            <li>غير مدعوم حاليًا: JPEG 2000 وJPEG-LS وJPEG Lossless. ستظهر رسالة واضحة إذا فتحت ملفًا منها.</li>
+          </ul>
+
+          <h2>صور الأمثلة</h2>
+          <p>كل صور الأمثلة اصطناعية: رُسمت ببرنامج من أشكال هندسية بسيطة بقيم كثافة قريبة من الواقع. لا تأتي من أي مريض.</p>
+
+          <h2>الخطوط</h2>
+          <p>IBM Plex Sans Arabic وIBM Plex Mono، برخصة SIL Open Font License.</p>
+          <p data-repo-line hidden>الكود المصدري: <a data-repo-link href="#" rel="noopener">GitHub</a></p>
+        </div>
+        <div data-lang="en">
+          <p class="lead"><span data-brand="name-en">Nafitha</span> is a free medical image viewer made first for radiology and medical students, then for technologists, educators and anyone curious about medical images. It sells nothing and shows no ads.</p>
+
+          <h2>For learning only</h2>
+          <p>This site is an educational tool. It is not for diagnosis or treatment decisions and is not an approved medical device. Display and measurements may differ from certified hospital systems.</p>
+
+          <h2>Where do your files go?</h2>
+          <p>Nowhere. When you open a file, your browser reads it from your device and processes it in memory. No part of it is sent over the internet. When you close the page, the image and your measurements are gone.</p>
+          <ul>
+            <li>No accounts, no cookies, no analytics or tracking.</li>
+            <li>Fonts are stored on the site itself, not loaded from outside services.</li>
+            <li>The only thing saved in your browser is your language choice.</li>
+            <li>The page technically blocks itself from contacting any other server (Content Security Policy).</li>
+          </ul>
+          <p>To be precise: the site itself is downloaded from its host like any website, so the host can see that the page was visited. Your images never pass through it.</p>
+          <p>Real DICOM files can contain the patient’s name and details. We never display them, but take care when sharing the files themselves.</p>
+
+          <h2>Supported formats</h2>
+          <ul>
+            <li>Uncompressed DICOM (implicit/explicit VR, little/big endian), Deflate, RLE, and baseline 8-bit JPEG.</li>
+            <li>Greyscale and colour images, and multi-frame files.</li>
+            <li>Ordinary PNG and JPEG.</li>
+            <li>Not supported yet: JPEG 2000, JPEG-LS and JPEG Lossless. You will see a clear message if you open one.</li>
+          </ul>
+
+          <h2>Sample images</h2>
+          <p>All samples are synthetic: drawn by a script from simple geometric shapes with realistic density values. None comes from a patient.</p>
+
+          <h2>Fonts</h2>
+          <p>IBM Plex Sans Arabic and IBM Plex Mono, under the SIL Open Font License.</p>
+          <p data-repo-line hidden>Source code: <a data-repo-link href="#" rel="noopener">GitHub</a></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ───────────── Feedback ───────────── -->
+    <section class="view view-read" data-view="feedback" hidden aria-labelledby="feedback-title">
+      <div class="prose">
+        <h1 id="feedback-title" tabindex="-1" data-i18n="feedbackTitle">ملاحظاتك</h1>
+        <p class="lead" data-i18n="feedbackLead">وجدت خطأ، أو عندك فكرة تجعل الموقع أنفع للتعلّم؟ اكتبها هنا. عند الضغط على الزر يُفتح تطبيق البريد في جهازك والرسالة مكتوبة، وأنت من يقرر إرسالها.</p>
+
+        <div class="notice" data-feedback-off hidden>
+          <strong data-i18n="feedbackOffTitle">بريد الملاحظات غير مُعدّ بعد</strong>
+          <p data-i18n="feedbackOffText">هذه نسخة تجريبية، ولم يُحدَّد بريد لاستقبال الملاحظات، لذلك زر الإرسال معطّل.</p>
+        </div>
+
+        <form class="form" data-feedback-form novalidate>
+          <div class="field">
+            <label for="fb-topic" data-i18n="fbTopic">نوع الملاحظة</label>
+            <select id="fb-topic" name="topic">
+              <option value="bug" data-i18n="fbTopicBug">خطأ أو مشكلة</option>
+              <option value="idea" data-i18n="fbTopicIdea">فكرة أو اقتراح</option>
+              <option value="question" data-i18n="fbTopicQuestion">سؤال</option>
+              <option value="other" data-i18n="fbTopicOther">شيء آخر</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fb-message" data-i18n="fbMessage">رسالتك</label>
+            <textarea id="fb-message" name="message" rows="6" maxlength="2000" required aria-describedby="fb-message-hint fb-message-error" dir="auto"></textarea>
+            <p class="field-hint" id="fb-message-hint" data-i18n="fbMessageHint">لا ترسل صورًا لمرضى أو أي بيانات تعريفية.</p>
+            <p class="field-error" id="fb-message-error" data-field-error hidden></p>
+          </div>
+          <div class="field">
+            <label for="fb-name"><span data-i18n="fbName">اسمك</span> <span class="optional" data-i18n="optional">(اختياري)</span></label>
+            <input id="fb-name" name="name" type="text" maxlength="80" autocomplete="name" dir="auto">
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-feedback-submit data-i18n="fbSubmit">افتح تطبيق البريد</button>
+            <button class="btn" type="button" data-feedback-copy data-i18n="fbCopy">انسخ الرسالة</button>
+          </div>
+          <p class="form-status" data-feedback-status role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer">أداة تعليمية مجانية · لا تصلح للتشخيص · صورك لا تغادر جهازك</p>
+  </footer>
+</body>
+</html>
